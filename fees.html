@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fees Payment - Trichy Coaching</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 100px 20px 40px;
+    color: white;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: 2px solid white;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+}
+
+/* FORM CONTAINER */
+.container {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 30px 30px 0 0;
+    max-width: 500px;
+    margin: auto;
+}
+
+.container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.container input, .container select {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    background: #667eea;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>💳 Registration Fee</h1>
+   
+    <a href="index.html" class="back-btn">← Back to Home</a>
+</div>
+
+<div class="container">
+    <h3>Student Registration & Payment</h3>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="tel" id="phone" placeholder="Phone Number">
+
+    <select id="duration">
+        <option value="" disabled selected>Select Course Duration</option>
+        <option value="1 Month">1 Month</option>
+        <option value="3 Months">3 Months</option>
+        <option value="6 Months">6 Months</option>
+        <option value="1 Year">1 Year</option>
+    </select>
+
+    <input type="text" id="regFees" value="700" readonly style="background:#eee; font-weight:bold;">
+
+    <input type="text" id="upiId" placeholder="Enter UPI ID (example@bank)">
+
+    <button onclick="processUPIPayment()">Pay Now via UPI</button>
+</div>
+
+<script>
+let isPaid = false;
+
+function processUPIPayment() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const duration = document.getElementById('duration').value;
+    const regFees = document.getElementById('regFees').value.trim();
+    const upiId = document.getElementById('upiId').value.trim();
+
+    if(!name || !email || !phone || !duration || !upiId) {
+        alert("⚠ Please fill all fields!");
+        return;
+    }
+
+    if(confirm(`Confirm Payment:\n
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Course Duration: ${duration}
+Registration Fees: ₹${regFees}
+UPI ID: ${upiId}
+
+Proceed with UPI payment?`)) {
+        isPaid = true;
+        alert("✅ Payment Successful via UPI!\nThank you for registering.");
+    } else {
+        alert("❌ Payment cancelled.");
+    }
+}
+
+// Optional: Check before submitting form or proceeding
+function checkPayment() {
+    if(!isPaid) {
+        alert("⚠ Please pay the registration fee before proceeding!");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
